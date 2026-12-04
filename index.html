@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0c0e">
+  <meta name="description" content="ROG Matrix RTX 5090 骇客 30 周年纪念版交互式显卡拆解档案。逐层查看四风扇散热系统、GB202 核心、GDDR7 显存与双路供电结构。">
+  <title>ROG MATRIX RTX 5090 · 交互拆解档案 / TEARDOWN ATLAS</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body class="is-booting">
+  <div class="app-shell">
+    <div class="boot" id="boot" role="status" aria-live="polite">
+      <div class="boot__inner">
+        <div class="brand-mark brand-mark--large" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M4 4h28l12 12v28H16L4 32V4Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 14h18L36 18v18H18l-4-4V14Z" stroke="currentColor" stroke-width="1"/>
+            <path d="M20 28l10-10M23 32l9-9" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <p class="mono-label">TEARDOWN ATLAS / GPU-001</p>
+        <h2>正在构建拆解结构</h2>
+        <p class="boot__sub">ASSEMBLING INTERACTIVE EXPLODED VIEW</p>
+        <div class="boot__bar"><span></span></div>
+        <p class="boot__hint" id="bootHint">首次载入需要初始化 3D 结构</p>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="TEARDOWN ATLAS 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M4 4h28l12 12v28H16L4 32V4Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 14h18L36 18v18H18l-4-4V14Z" stroke="currentColor" stroke-width="1"/>
+            <path d="M20 28l10-10M23 32l9-9" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">TEARDOWN<span>/</span>ATLAS</span>
+          <span class="brand__sub">GPU HARDWARE ARCHIVE</span>
+        </span>
+      </a>
+
+      <div class="topbar__model">
+        <span class="micro-label">CURRENT ARCHIVE</span>
+        <div class="topbar__model-line">
+          <span class="model-status" aria-hidden="true"></span>
+          <span>NVIDIA GEFORCE RTX 5090</span>
+          <span class="slash">/</span>
+          <span class="muted">ROG MATRIX 30TH</span>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <span class="archive-no"><span class="micro-label">MODEL</span> 001 <span class="dim">/ 001</span></span>
+        <button class="text-button" type="button" id="aboutButton">
+          <span class="text-button__dot" aria-hidden="true"></span>
+          档案说明
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="rail" aria-label="可拆解部件索引">
+        <div class="rail__head">
+          <div class="rail__head-row">
+            <span class="micro-label">ASSEMBLY INDEX</span>
+            <span class="rail__count">15 <span>PARTS</span></span>
+            <button class="rail__close" type="button" id="railClose" aria-label="关闭部件索引">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+          <h2>部件索引</h2>
+          <p>按总成分组 · 点击定位并读取独立规格</p>
+        </div>
+        <nav class="rail__scroll" id="partsNav" aria-label="部件列表"></nav>
+        <div class="rail__foot">
+          <div class="rail__foot-line">
+            <span class="status-led" aria-hidden="true"></span>
+            <span>STRUCTURE MAP / VER. 01</span>
+          </div>
+          <p>尺寸比例基于 370.3 × 150.5 × 77.3 mm</p>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage" aria-label="交互式拆解视图">
+        <div class="stage__bar">
+          <div class="stage__heading">
+            <span class="stage__product-mobile">ROG MATRIX RTX 5090 · 30TH</span>
+            <span class="micro-label">EXPLODED ASSEMBLY</span>
+            <div class="stage__title">
+              <h2>分解视图</h2>
+              <span class="stage__state" id="stageState">完全分解</span>
+              <span class="stage__state stage__state--isolation" id="isolationBadge" hidden>隔离视图</span>
+            </div>
+          </div>
+          <div class="stage__tools">
+            <button class="icon-button icon-button--mobile" type="button" id="indexButton" title="打开部件索引">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9" stroke="currentColor" stroke-width="1.4"/><path d="M18 16v4M16 18h4" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span class="sr-only">部件索引</span>
+            </button>
+            <button class="icon-button" type="button" id="labelsButton" aria-pressed="true" title="显示 / 隐藏部件标注">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h10M18 5v6M15 8h6" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span class="icon-button__label">标注</span>
+            </button>
+            <button class="icon-button" type="button" id="resetViewButton" title="重置镜头">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke="currentColor" stroke-width="1.4"/><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="1" opacity=".5"/></svg>
+              <span class="icon-button__label">复位</span>
+            </button>
+            <button class="icon-button icon-button--square" type="button" id="fullscreenButton" title="全屏查看">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="currentColor" stroke-width="1.4"/></svg>
+              <span class="sr-only">全屏</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <div class="viewport__background" aria-hidden="true"></div>
+          <canvas id="gpu-canvas" aria-label="ROG Matrix RTX 5090 交互式三维拆解模型。可通过左侧部件列表选择部件。"></canvas>
+
+          <div class="tech-corners" aria-hidden="true">
+            <i class="corner corner--tl"></i>
+            <i class="corner corner--tr"></i>
+            <i class="corner corner--bl"></i>
+            <i class="corner corner--br"></i>
+          </div>
+
+          <div class="hud hud--top-left" aria-hidden="true">
+            <span class="hud__index">FIG. 01</span>
+            <span class="hud__rule"></span>
+            <span class="hud__text">ROG-MATRIX-RTX5090-P32G-30TH</span>
+          </div>
+
+          <div class="hud hud--top-right" aria-hidden="true">
+            <div class="axis">
+              <span class="axis__y">Y</span>
+              <span class="axis__x">X</span>
+              <span class="axis__z">Z</span>
+              <i class="axis__line axis__line--y"></i>
+              <i class="axis__line axis__line--x"></i>
+              <i class="axis__line axis__line--z"></i>
+            </div>
+            <span class="camera-readout" id="cameraReadout">AZ 42° / PL 55°</span>
+          </div>
+
+          <div class="annotation-layer" id="annotation-layer" aria-label="三维部件标注"></div>
+          <div class="hover-card" id="hoverCard" role="status" aria-live="polite"></div>
+
+          <div class="view-tools" aria-label="缩放控制">
+            <button type="button" id="zoomInButton" aria-label="放大" title="放大">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.4"/></svg>
+            </button>
+            <span class="view-tools__rule"></span>
+            <button type="button" id="zoomOutButton" aria-label="缩小" title="缩小">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="1.4"/></svg>
+            </button>
+            <span class="view-tools__rule"></span>
+            <button type="button" id="fitButton" aria-label="适应窗口" title="适应窗口">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+          </div>
+
+          <div class="viewport-note">
+            <span class="viewport-note__line" aria-hidden="true"></span>
+            <span>透视投影 · 工程可视化</span>
+            <span class="dim">/</span>
+            <span>370.3 × 150.5 × 77.3 MM</span>
+          </div>
+
+          <div class="gesture-hint" id="gestureHint">
+            <span class="gesture-hint__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V14c0 3.3-2.2 6-5.5 6H10c-1.8 0-3.2-.8-4.2-2.3L3.3 13A1.6 1.6 0 0 1 6 11.2L8 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </span>
+            <span>拖拽旋转</span>
+            <span class="dim">/</span>
+            <span>滚轮缩放</span>
+            <span class="dim">/</span>
+            <span>点击部件</span>
+          </div>
+
+          <div class="webgl-error" id="webglError" hidden>
+            <span class="micro-label">RENDERER UNAVAILABLE</span>
+            <h3>无法初始化 3D 视图</h3>
+            <p>请启用浏览器 WebGL 或使用最新版 Chromium / Edge / Safari。全部规格与部件参数仍可通过左侧索引访问。</p>
+          </div>
+        </div>
+
+        <div class="explode-bar">
+          <div class="explode-bar__status">
+            <span class="status-led status-led--red" aria-hidden="true"></span>
+            <div>
+              <span class="micro-label">TEARDOWN STATE</span>
+              <strong id="explodeLabel">完全分解</strong>
+            </div>
+          </div>
+
+          <div class="explode-bar__control">
+            <div class="range-meta" aria-hidden="true">
+              <span>装配</span>
+              <span class="range-output" id="explodeValue">100%</span>
+              <span>分解</span>
+            </div>
+            <div class="range-row">
+              <button type="button" class="mini-button" id="assembleButton">合拢</button>
+              <input id="explodeSlider" class="range" type="range" min="0" max="100" step="1" value="100" aria-label="分解程度">
+              <button type="button" class="mini-button" id="explodeButton">全分解</button>
+            </div>
+          </div>
+
+          <div class="explode-bar__hint">
+            <span class="micro-label">VIEW CONTROL</span>
+            <p>点击构件或标注，查看独立参数。</p>
+          </div>
+
+          <button class="mobile-spec-jump" type="button" id="mobileSpecJump">
+            <span id="mobileSpecLabel">整卡参数 / 完整规格</span>
+            <span class="mobile-spec-jump__action">下滑查看 <span aria-hidden="true">↓</span></span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="spec" id="specPanel" aria-label="产品与部件规格">
+        <div class="spec__scroll" id="specScroll">
+          <section id="overviewView" aria-labelledby="overviewTitle">
+            <div class="spec__tags">
+              <span class="tag tag--red">30TH ANNIVERSARY</span>
+              <span class="tag">LIMITED 1,000</span>
+              <span class="tag tag--ghost">2025</span>
+            </div>
+
+            <div class="spec__masthead">
+              <span class="micro-label">FULL CARD SPECIFICATION</span>
+              <h1 id="overviewTitle"><span>ROG MATRIX</span><span>RTX 5090</span></h1>
+              <p class="spec__cn-name">骇客 · 30 周年纪念版</p>
+              <p class="spec__model-code">ROG-MATRIX-RTX5090-P32G-30TH</p>
+            </div>
+
+            <p class="spec__intro" id="overviewIntro"></p>
+
+            <div class="hero-metrics" id="heroMetrics"></div>
+
+            <div class="quick-spec" id="quickSpec"></div>
+
+            <div class="section-divider" aria-hidden="true">
+              <span>01</span>
+              <i></i>
+              <span>ALL PARAMETERS</span>
+            </div>
+
+            <div id="specSections"></div>
+
+            <div class="spec__sources-note">
+              <span class="micro-label">SOURCE / NOTE</span>
+              <p>参数优先采用 ASUS / NVIDIA 官方数据；标注「媒体拆解」的数值来自第三方实测分析，标注「工程目标」的数值并非最终零售规格。</p>
+              <button class="inline-link" type="button" id="sourcesButton">查看资料档案 <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+
+          <section id="partView" hidden aria-live="polite"></section>
+        </div>
+
+        <div class="spec__foot">
+          <span class="spec__foot-mark" aria-hidden="true">↳</span>
+          <p id="specFootText">选择左侧部件，读取独立结构参数</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="statusbar__left">
+        <span class="status-led" aria-hidden="true"></span>
+        <span id="rendererStatus">WEBGL RENDERER READY</span>
+        <span class="dim">/</span>
+        <span>15 SERVICE ASSEMBLIES</span>
+        <span class="dim">/</span>
+        <span>REV. 01 · 2025</span>
+      </div>
+      <div class="statusbar__center">
+        <span>ASUS ROG × NVIDIA</span>
+        <span class="dim">—</span>
+        <span>MATRIX / 30TH ANNIVERSARY</span>
+      </div>
+      <div class="statusbar__right">
+        <span>DATA / OFFICIAL + TEARDOWN</span>
+        <span class="dim">/</span>
+        <a href="#about" id="statusAbout">档案说明</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="rail-backdrop" id="railBackdrop" aria-hidden="true"></div>
+
+  <dialog class="dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <div>
+          <span class="micro-label">ABOUT THE ARCHIVE</span>
+          <h2 id="aboutTitle">关于本档案</h2>
+        </div>
+        <button type="button" class="dialog__close" id="dialogClose" aria-label="关闭档案说明">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        <section>
+          <h3>交互说明</h3>
+          <p>拖拽旋转整卡，滚轮或右侧工具栏缩放；点击三维部件或左侧索引，可单独查看该部件的规格参数。通过底部「分解程度」可在完整装配与全分解之间连续切换。</p>
+          <div class="key-grid">
+            <span><kbd>拖动</kbd> 旋转模型</span>
+            <span><kbd>滚轮</kbd> 缩放</span>
+            <span><kbd>右键拖动</kbd> 平移</span>
+            <span><kbd>Esc</kbd> 返回整卡参数</span>
+          </div>
+        </section>
+        <section>
+          <h3>可视化边界</h3>
+          <p>本页面为独立交互概念项目，并非 ASUS 官方页面或官方维修手册。3D 模型依据公开产品图与结构资料进行比例化重建，内部零件数量、位置和装饰细节可能与最终零售批次存在差异。</p>
+        </section>
+        <section>
+          <h3>数据来源</h3>
+          <p>核心频率、尺寸、供电与显示输出以 ASUS 官方规格为准；架构参数以 NVIDIA 官方资料为准。媒体拆解数据已单独标注。</p>
+          <div class="source-list" id="dialogSources"></div>
+        </section>
+        <section>
+          <h3>免责声明</h3>
+          <p>液态金属、供电接口与高压电路存在操作风险。请勿根据本页的示意结构自行拆装显卡；任何维护与超频行为均应以 ASUS 官方服务说明为准。产品名称与商标归其各自权利人所有。</p>
+        </section>
+      </div>
+      <div class="dialog__foot">
+        <span class="mono-label">TEARDOWN ATLAS / GPU-001</span>
+        <span class="mono-label">INTERACTIVE SPECIMEN</span>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">本站需要启用 JavaScript 才能浏览交互式拆解视图。产品参数与资料来源仍可在页面正文中查阅。</div>
+  </noscript>
+
+  <script>
+    window.addEventListener('error', function (event) {
+      if (!document.body.classList.contains('is-booting')) return;
+      var hint = document.getElementById('bootHint');
+      if (hint && event && event.message) hint.textContent = '载入失败：' + event.message;
+    });
+    window.setTimeout(function () {
+      if (!document.body.classList.contains('is-booting')) return;
+      var hint = document.getElementById('bootHint');
+      if (hint) hint.textContent = '仍在载入 · 请通过本地 HTTP 服务器访问，而非直接双击 HTML 文件';
+    }, 7000);
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
